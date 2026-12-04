@@ -1,1 +1,1 @@
-Tor,VPN,Tor VPN,Orbot,anonymous,private,anonymizing VPN,onion
+Tor,VPN,Tor VPN,Orbot,anonim,özel,anonimleştirici VPN,onion

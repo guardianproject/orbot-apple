@@ -1,0 +1,3 @@
+- Tor, 0.4.9.18 sürümüne güncellendi.
+- Lyrebird, 0.10.1 sürümüne güncellendi.
+- Snowflake, 2.15.4 sürümüne güncellendi.

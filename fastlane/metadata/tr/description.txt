@@ -1,15 +1,15 @@
-Orbot is the original free and open-source Tor-powered VPN for iOS and macOS. Orbot helps you access the internet with more safety and privacy, and no extra cost to you.
+Orbot, iOS ve macOS için geliştirilmiş, Tor tabanlı, özgün, ücretsiz ve açık kaynaklı bir VPN uygulamasıdır. Orbot, size ek bir maliyet getirmeden internete daha güvenli ve gizli bir şekilde erişmenize yardımcı olur.
 
-FEATURES:
-- Browse the internet over Tor.
-- Secure your traffic from insecure wireless networks and ISPs.
-- Access .onion sites that are only accessible over Tor.
+ÖZELLİKLER:
+- Tor üzerinden internette gezinin.
+- Güvenli olmayan kablosuz ağlardan ve İnternet Servis Sağlayıcılarından (ISS) gelen trafiğinizi koruyun.
+- Yalnızca Tor üzerinden erişilebilen .onion sitelerine erişin.
 
-DISCLAIMERS:
-- Web browsing is much slower than through a normal VPN because your traffic is encrypted and relayed through the Tor network.
+YASAL UYARILAR:
+- Trafiğiniz şifrelenip Tor ağı üzerinden aktarıldığı için web'de gezinme, normal bir VPN'e kıyasla çok daha yavaştır.
 
-- Orbot might not work on networks with advanced network restrictions. If the app does not connect, try using bridges (or a different type of bridge).
+- Orbot, gelişmiş ağ kısıtlamaları olan ağlarda çalışmayabilir. Uygulama bağlanamıyorsa, köprüler (veya farklı bir köprü türü) kullanmayı deneyin.
 
-- Use of Orbot is at your own risk; remember that sensitive data does not always belong on a mobile device.
+- Orbot’u kullanmak tamamen kendi sorumluluğunuzdadır; hassas verilerin her zaman bir mobil cihazda saklanmaması gerektiğini unutmayın.
 
-** Orbot is free and open-source software. You can read more about Orbot and how to support development of Tor on iOS by visiting orbot.app **
+** Orbot, ücretsiz ve açık kaynaklı bir yazılımdır. Orbot hakkında daha fazla bilgi edinmek ve iOS’ta Tor’un geliştirilmesini nasıl destekleyebileceğinizi öğrenmek için orbot.app adresini ziyaret edebilirsiniz **
