@@ -269,12 +269,16 @@ class TorManager {
 
 			torController?.removeObserver(establishedObs)
 			await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+				let onetime = OneTimeContinuation(continuation)
+
 				torController?.addObserver { established in
 					guard established else {
 						return
 					}
 
-					continuation.resume(returning: ())
+					// Although this *should* not happen, it does get called multiple times sometimes.
+					// So make sure the continuation is really only called once.
+					onetime.resume(returning: ())
 				}
 			}
 

@@ -272,6 +272,12 @@
 		A0CC771F29A79E1B0053CB53 /* AccessRequestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0CC771E29A79E1B0053CB53 /* AccessRequestViewController.swift */; };
 		A0CC772329A7B8080053CB53 /* NSMutableAttributedString+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0CC772229A7B8080053CB53 /* NSMutableAttributedString+Helpers.swift */; };
 		A0D0F1032A14F54500293A1A /* RemoteControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D0F1022A14F54500293A1A /* RemoteControl.swift */; };
+		A0D1239C30C328BD00E7664D /* OnceContinuation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D1239B30C328BD00E7664D /* OnceContinuation.swift */; };
+		A0D1239D30C328BD00E7664D /* OnceContinuation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D1239B30C328BD00E7664D /* OnceContinuation.swift */; };
+		A0D1239E30C328BD00E7664D /* OnceContinuation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D1239B30C328BD00E7664D /* OnceContinuation.swift */; };
+		A0D1239F30C328BD00E7664D /* OnceContinuation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D1239B30C328BD00E7664D /* OnceContinuation.swift */; };
+		A0D123A030C328BD00E7664D /* OnceContinuation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D1239B30C328BD00E7664D /* OnceContinuation.swift */; };
+		A0D123A130C328BD00E7664D /* OnceContinuation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D1239B30C328BD00E7664D /* OnceContinuation.swift */; };
 		A0D368F72FEC10710014FD49 /* TestExplainerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D368F62FEC10710014FD49 /* TestExplainerViewController.swift */; };
 		A0D6162827D8E4AA008E0F3C /* Screenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D6162727D8E4AA008E0F3C /* Screenshots.swift */; };
 		A0D6163127D8E4EA008E0F3C /* SnapshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D6163027D8E4EA008E0F3C /* SnapshotHelper.swift */; };
@@ -605,6 +611,7 @@
 		A0CC772229A7B8080053CB53 /* NSMutableAttributedString+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSMutableAttributedString+Helpers.swift"; sourceTree = "<group>"; };
 		A0D0454B28EECF240031FFB4 /* Orbot-Mac-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Orbot-Mac-Info.plist"; path = "Orbot Mac/Orbot-Mac-Info.plist"; sourceTree = SOURCE_ROOT; };
 		A0D0F1022A14F54500293A1A /* RemoteControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControl.swift; sourceTree = "<group>"; };
+		A0D1239B30C328BD00E7664D /* OnceContinuation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnceContinuation.swift; sourceTree = "<group>"; };
 		A0D368F62FEC10710014FD49 /* TestExplainerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestExplainerViewController.swift; sourceTree = "<group>"; };
 		A0D6162527D8E4AA008E0F3C /* Screenshots.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Screenshots.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0D6162727D8E4AA008E0F3C /* Screenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screenshots.swift; sourceTree = "<group>"; };
@@ -1028,6 +1035,7 @@
 				A009F0812812EE9400A04480 /* TorCircuit+Helper.swift */,
 				A053994E26822C4F00A19969 /* URL+Helpers.swift */,
 				A0D9021A2A98E56C0032BDD2 /* TorHelpers.swift */,
+				A0D1239B30C328BD00E7664D /* OnceContinuation.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -1686,6 +1694,7 @@
 				A095A1942F967596007C10D5 /* TestingViewController.swift in Sources */,
 				A01AB60B28A5434E008A79EE /* Message.swift in Sources */,
 				A01AB60728A54225008A79EE /* VpnManager.swift in Sources */,
+				A0D1239E30C328BD00E7664D /* OnceContinuation.swift in Sources */,
 				A03CFBB428B4CB0200D7A700 /* NSScrollView+Helpers.swift in Sources */,
 				A01AB5F928A53465008A79EE /* AppDelegate.swift in Sources */,
 			);
@@ -1707,6 +1716,7 @@
 				A0D9021E2A98E56C0032BDD2 /* TorHelpers.swift in Sources */,
 				A06DDCB029264D0E001F9371 /* DebugMessage.swift in Sources */,
 				A0463DBB2AA0F15600AC9925 /* OnionmasqPTProvider.swift in Sources */,
+				A0D123A130C328BD00E7664D /* OnceContinuation.swift in Sources */,
 				A01AB6AF28A558A6008A79EE /* Config.m in Sources */,
 				A01AB6B428A55926008A79EE /* TorManager.swift in Sources */,
 				A01AB6AE28A558A3008A79EE /* Config.swift in Sources */,
@@ -1800,6 +1810,7 @@
 				A0E5F7652806FE0500B86AF6 /* String+Helpers.swift in Sources */,
 				A00D90DF273AC4CB009C8053 /* ConfigChangedMessage.swift in Sources */,
 				A053994F26822C4F00A19969 /* URL+Helpers.swift in Sources */,
+				A0D1239D30C328BD00E7664D /* OnceContinuation.swift in Sources */,
 				A0CC772329A7B8080053CB53 /* NSMutableAttributedString+Helpers.swift in Sources */,
 				A0C1D8AC292F8D2B00EB9DBB /* ExitNodeCountries.swift in Sources */,
 				A0C1D8AA292F840E00EB9DBB /* ChangeExitViewController.swift in Sources */,
@@ -1856,6 +1867,7 @@
 				A05DB2D92FD97BDD009D2949 /* TestingViewController.swift in Sources */,
 				A05DB2DA2FD97BDD009D2949 /* Message.swift in Sources */,
 				A05DB2DB2FD97BDD009D2949 /* VpnManager.swift in Sources */,
+				A0D123A030C328BD00E7664D /* OnceContinuation.swift in Sources */,
 				A05DB2DC2FD97BDD009D2949 /* NSScrollView+Helpers.swift in Sources */,
 				A05DB2DD2FD97BDD009D2949 /* AppDelegate.swift in Sources */,
 			);
@@ -1872,6 +1884,7 @@
 				A05DB36B2FD98113009D2949 /* ProgressMessage.swift in Sources */,
 				A05DB3772FD9816A009D2949 /* Config.m in Sources */,
 				A05DB3742FD9814F009D2949 /* TorCircuit+Helper.swift in Sources */,
+				A0D1239C30C328BD00E7664D /* OnceContinuation.swift in Sources */,
 				A05DB3722FD9813C009D2949 /* NEProviderStopReason+Helpers.swift in Sources */,
 				A05DB3652FD980F5009D2949 /* OnionmasqPTProvider.swift in Sources */,
 				A05DB36F2FD9812B009D2949 /* Color.swift in Sources */,
@@ -1914,6 +1927,7 @@
 				A01F34DD2652C7D6008F9912 /* TorManager.swift in Sources */,
 				A0A735E2247566CD00073C81 /* Config.m in Sources */,
 				A053995026822C4F00A19969 /* URL+Helpers.swift in Sources */,
+				A0D1239F30C328BD00E7664D /* OnceContinuation.swift in Sources */,
 				A0A735F624757FA400073C81 /* ProgressMessage.swift in Sources */,
 				A0A735EF24756CA200073C81 /* GetCircuitsMessage.swift in Sources */,
 				A0A735F324756D6B00073C81 /* FileManager+Helpers.swift in Sources */,
