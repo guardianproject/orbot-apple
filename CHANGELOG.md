@@ -1,5 +1,10 @@
 #  Orbot Apple Changelog
 
+## 1.14.3
+- Updated Tor to 0.4.9.18.
+- Updated Lyrebird to 0.10.1.
+- Updated Snowflake to 2.15.4.
+
 ## 1.14.2
 - Updated Tor to 0.4.9.17.
 - Updated Lyrebird to 0.10.0.
