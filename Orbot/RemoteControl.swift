@@ -364,7 +364,9 @@ class RemoteControl {
 
 		let apiVc = mainVc.showApiAccess()
 
-		let completion = { (token: ApiToken?) in
+		Task {
+			let token = await apiVc.addToken(appId, appName, needsBypass)
+
 			if let token = token {
 				if urlc?.queryItems == nil {
 					urlc?.queryItems = []
@@ -373,29 +375,38 @@ class RemoteControl {
 				urlc?.queryItems?.append(URLQueryItem(name: "token", value: token.key))
 			}
 
-			let success = { (success: Bool) in
-				if !success && token != nil {
-					let message = NSLocalizedString("Another app requested an API access token.", comment: "")
-					+ "\n\n"
-					+ NSLocalizedString("We could not return to that app, because it didn't provide a valid callback URL.", comment: "")
-					+ "\n\n"
-					+ NSLocalizedString("The API access token was copied to your clipboard.", comment: "")
-					+ "\n"
-					+ NSLocalizedString("Go back to the requesting app and paste the token in the appropriate dialog.", comment: "")
+			let success: Bool
 
+			if let url = urlc?.url {
+				let options: [UIApplication.OpenExternalURLOptionsKey: Any]
+
+				if url.scheme?.lowercased().starts(with: "http") ?? false {
+					options = [.universalLinksOnly: true]
+				}
+				else {
+					options = [:]
+				}
+
+				// This request *must* have come from an app. In case of universal link, only open, if app is installed.
+				success = await UIApplication.shared.open(url, options: options)
+			}
+			else {
+				success = false
+			}
+
+			if !success && token != nil {
+				let message = NSLocalizedString("Another app requested an API access token.", comment: "")
+				+ "\n\n"
+				+ NSLocalizedString("We could not return to that app, because it didn't provide a valid callback URL.", comment: "")
+				+ "\n\n"
+				+ NSLocalizedString("The API access token was copied to your clipboard.", comment: "")
+				+ "\n"
+				+ NSLocalizedString("Go back to the requesting app and paste the token in the appropriate dialog.", comment: "")
+
+				await MainActor.run {
 					AlertHelper.present(mainVc, message: message)
 				}
 			}
-
-			guard let url = urlc?.url else {
-				success(false)
-
-				return
-			}
-
-			UIApplication.shared.open(url, completionHandler: success)
 		}
-
-		apiVc.addToken(appId, appName, needsBypass, completion)
 	}
 }
