@@ -58,7 +58,7 @@ Localize these by explicit calls in the code.
 
 ## IPC / Use with Other Apps
 
-Orbot registers to handle the scheme `orbot` and associates the domain https://orbot.app.
+Orbot *iOS* registers to handle the scheme `orbot` and associates the domain https://orbot.app.
 
 Using the associated domain is preferred, as it protects against other apps trying 
 to hijack the `orbot` scheme and it provides a nice fallback for users who don't 
@@ -89,11 +89,23 @@ The following URIs are available to interact with Orbot from other apps:
   You don't need to provide all pieces. E.g. for the URL the second-level domain would be enough.
   Orbot will do its best to sanitize the arguments.
   
+- `https://orbot.app/rc/request/token?app-id=com.example.Myapp&app-name=My%20App&need-bypass=true&callback=https%3A%2F%2Fmyapp.example.com%2Fauth&fallback=myapp%3Aauth` OR `orbot:request/token?app-id=com.example.Myapp&app-name=My%20App&need-bypass=true&callback=https%3A%2F%2Fmyapp.example.com%2Fauth&fallback=myapp%3Aauth`
+  Will show the `ApiAccessViewController` with the information given, so the user can decide if they want to give your app API access to Orbot iOS.
+  You can provide 2 callback URLs. `callback` will be tried first. Use this with a [unversal links](https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app), if you have your app registered with one.
+  In case the `callback` URL doesn't work (sometimes, the universal link registration on devices fail, mostly when your domain is not reachable during app install), you can provide a second URL as `fallback`.
+  Use `fallback` with a custom scheme handler URL in that case.
+  You will need to register either a custom scheme or a universal link or both with your app in order for the user to get redirected automatically to your app and your app to receive the token.
+  If you cannot provide any, your users will need to copy/paste the access token.
+  Also note, that the `ApiAccessViewController` is hidden, as long as there are no registered apps. And registration can only be triggered via these URLs. There's no completely manual way for users to allow your app access.
+  Why do we provide `callback` and `fallback`? Because universal links are more secure: They need a `.well-known/apple-app-site-association` file on your server, so only your own app will ever be able to register the universal link handling. But the registration process can break sometimes: If the device cannot reach your domain during app install (e.g. because it's censored), the universal link can not be handled by your app. There's no mechanism to force retry of this registration. Custom scheme handlers are therefore more stable, as they require no registration process, but any app can register your custom scheme, too. So there might be collisions, and there's no guarantees about which app wins. So, the most safe and secure way is to provide both, with universal links tried first.
+  
 You can call these URIs like this:
 
 ```swift
 	UIApplication.shared.open(URL(string: "https://orbot.app/rc/start")!)
 ```
+
+But you better use [OrbotKit](https://github.com/guardianproject/orbotkit), which helps you with these!
 
 
 ## Direct Dependencies

@@ -90,20 +90,24 @@ class RemoteControl {
 
 		case "start":
 			let callback = args?.first(where: { $0.name == "callback" })?.value
-			let url = callback != nil ? URL(string: callback!) : nil
+			let fallback = args?.first(where: { $0.name == "fallback" })?.value
+			let url1 = callback != nil ? URL(string: callback!) : nil
+			let url2 = fallback != nil ? URL(string: fallback!) : nil
 
 			return { [weak self] in
-				self?.start(url)
+				self?.start(url1, url2)
 			}
 
 		case "stop":
 			let token = args?.first(where: { $0.name == "token"} )?.value
 
 			let callback = args?.first(where: { $0.name == "callback" })?.value
-			let url = callback != nil ? URL(string: callback!) : nil
+			let fallback = args?.first(where: { $0.name == "fallback" })?.value
+			let url1 = callback != nil ? URL(string: callback!) : nil
+			let url2 = fallback != nil ? URL(string: fallback!) : nil
 
 			return { [weak self] in
-				self?.stop(token, url)
+				self?.stop(token, url1, url2)
 			}
 
 		case "show/settings":
@@ -134,9 +138,10 @@ class RemoteControl {
 			let appName = args?.first(where: { $0.name == "app-name" })?.value
 			let needsBypass = Bool(args?.first(where: { $0.name == "need-bypass" })?.value ?? "") ?? false
 			let callback = args?.first(where: { $0.name == "callback" })?.value
+			let fallback = args?.first(where: { $0.name == "fallback" })?.value
 
 			return dismiss { [weak self] in
-				self?.requestToken(appId, appName, needsBypass, callback)
+				self?.requestToken(appId, appName, needsBypass, callback, fallback)
 			}
 
 		default:
@@ -149,10 +154,10 @@ class RemoteControl {
 
 	 Redirects the user to the transmitted callback URL, on successful start, if available.
 
-	 - parameter callback: A callback URL to redirect the user to after a *successful* start.
+	 - parameter callback: A list of callback URLs to redirect the user to after a *successful* start.
 	 */
-	private func start(_ callback: URL?) {
-		if let callback = callback {
+	private func start( _ callbacks: URL?...) {
+		if callbacks.contains(where: { $0 != nil }) {
 			switch VpnManager.shared.status {
 
 			// Ignore callback in failure modes to not create seemingly erratic behaviour.
@@ -186,7 +191,9 @@ class RemoteControl {
 						// We're connected! remove observer and call back other app.
 						self.observerToken = nil
 
-						UIApplication.shared.open(callback)
+						Task {
+							await self.open(callbacks)
+						}
 
 					case .reasserting:
 						// Still ignore. Doesn't look good, but maybe?
@@ -206,8 +213,10 @@ class RemoteControl {
 
 			// Ok, we're already running. Just call back other app after a small delay.
 			case .connected:
-				DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-					UIApplication.shared.open(callback)
+				Task {
+					try? await Task.sleep(nanoseconds: UInt64(0.5 * Double(NSEC_PER_SEC)))
+
+					await open(callbacks)
 				}
 			}
 		}
@@ -226,9 +235,9 @@ class RemoteControl {
 	 Redirects the user to the transmitted callback URL, on successful stop, if available.
 
 	 - parameter token: App access token. Only properly authorized apps are allowed to stop the VPN.
-	 - parameter callback: A callback URL to redirect the user to after a *successful* start.
+	 - parameter callbacks: A list of callback URLs to redirect the user to after a *successful* start.
 	 */
-	private func stop(_ token: String?, _ callback: URL?) {
+	private func stop(_ token: String?, _ callbacks: URL?...) {
 		guard let token = token,
 			  !token.isEmpty,
 			  Settings.apiAccessTokens.first(where: { $0.key == token }) != nil
@@ -259,7 +268,7 @@ class RemoteControl {
 			return
 		}
 
-		if let callback = callback {
+		if callbacks.contains(where: { $0 != nil }) {
 			switch VpnManager.shared.status {
 
 			// Ignore callback in failure modes to not create seemingly erratic behaviour.
@@ -293,7 +302,9 @@ class RemoteControl {
 						// We're disconnected! remove observer and call back other app.
 						self.observerToken = nil
 
-						UIApplication.shared.open(callback)
+						Task {
+							await self.open(callbacks)
+						}
 
 					case .reasserting:
 						// Still ignore. Doesn't look good, but maybe?
@@ -313,8 +324,10 @@ class RemoteControl {
 
 			// Ok, we're already stopped. Just call back other app after a small delay.
 			case .disconnected:
-				DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-					UIApplication.shared.open(callback)
+				Task {
+					try? await Task.sleep(nanoseconds: UInt64(0.5 * Double(NSEC_PER_SEC)))
+
+					await open(callbacks)
 				}
 			}
 		}
@@ -333,9 +346,10 @@ class RemoteControl {
 	 - parameter appId: The app ID of a requesting app.
 	 - parameter appName: The name of a requesting app.
 	 - parameter needsBypass: If the requesting app needs to bypass Orbot.
-	 - parameter callback: A callback URL to redirect the user to after access registration.
+	 - parameter callback: A callback URL to redirect the user to after access registration. Should be either a universal link or a custom scheme URL.
+	 - parameter fallback: A fallback callback URL to redirect the user to after access registration. Should be a custom scheme URL in case the universal link doesn't work.
 	 */
-	private func requestToken(_ appId: String?, _ appName: String?, _ needsBypass: Bool, _ callback: String?) {
+	private func requestToken(_ appId: String?, _ appName: String?, _ needsBypass: Bool, _ callback: String?, _ fallback: String?) {
 		guard let mainVc = UIApplication.shared.mainVc else {
 			return
 		}
@@ -356,43 +370,12 @@ class RemoteControl {
 			return
 		}
 
-		var urlc: URLComponents? = nil
-
-		if let callback = callback, !callback.isEmpty {
-			urlc = URLComponents(string: callback)
-		}
-
 		let apiVc = mainVc.showApiAccess()
 
 		Task {
 			let token = await apiVc.addToken(appId, appName, needsBypass)
 
-			if let token = token {
-				if urlc?.queryItems == nil {
-					urlc?.queryItems = []
-				}
-
-				urlc?.queryItems?.append(URLQueryItem(name: "token", value: token.key))
-			}
-
-			let success: Bool
-
-			if let url = urlc?.url {
-				let options: [UIApplication.OpenExternalURLOptionsKey: Any]
-
-				if url.scheme?.lowercased().starts(with: "http") ?? false {
-					options = [.universalLinksOnly: true]
-				}
-				else {
-					options = [:]
-				}
-
-				// This request *must* have come from an app. In case of universal link, only open, if app is installed.
-				success = await UIApplication.shared.open(url, options: options)
-			}
-			else {
-				success = false
-			}
+			let success = await open([constructUrl(callback, token), constructUrl(fallback, token)])
 
 			if !success && token != nil {
 				let message = NSLocalizedString("Another app requested an API access token.", comment: "")
@@ -408,5 +391,61 @@ class RemoteControl {
 				}
 			}
 		}
+	}
+
+	private func constructUrl(_ callback: String?, _ token: ApiToken?) -> URL? {
+		guard let callback = callback,
+			  !callback.isEmpty,
+			  var urlc = URLComponents(string: callback)
+		else {
+			return nil
+		}
+
+		if let token {
+			if urlc.queryItems == nil {
+				urlc.queryItems = []
+			}
+
+			urlc.queryItems?.append(.init(name: "token", value: token.key))
+		}
+
+		return urlc.url
+	}
+
+	/**
+	 Tries to open the provided URLs one after another. Returns on first success.
+
+	 *All* URLs provided here *must* point to an installed application.
+
+	 Hence, in case of universal links, we force the OS to *not* open them in the browser, in case there is no
+	 app registered to catch that universal link.
+
+	 - parameter urls: The list of URLs which are tried to be opened.
+	 - returns: `true` on success, `false` on failure.
+	 */
+	@discardableResult
+	private func open(_ urls: [URL?]) async -> Bool {
+		for url in urls {
+			guard let url else {
+				continue
+			}
+
+			let options: [UIApplication.OpenExternalURLOptionsKey: Any]
+
+			if url.scheme?.lowercased().starts(with: "http") ?? false {
+				options = [.universalLinksOnly: true]
+			}
+			else {
+				options = [:]
+			}
+
+			let success = await UIApplication.shared.open(url, options: options)
+
+			if success {
+				return success
+			}
+		}
+
+		return false
 	}
 }
