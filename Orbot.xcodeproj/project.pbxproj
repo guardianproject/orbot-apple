@@ -287,6 +287,14 @@
 		A0D9021D2A98E56C0032BDD2 /* TorHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D9021A2A98E56C0032BDD2 /* TorHelpers.swift */; };
 		A0D9021E2A98E56C0032BDD2 /* TorHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D9021A2A98E56C0032BDD2 /* TorHelpers.swift */; };
 		A0D92FC0295E28E10079BB4C /* ExitCountryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D92FBF295E28E10079BB4C /* ExitCountryViewController.swift */; };
+		A0DD2CF130C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
+		A0DD2CF230C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
+		A0DD2CF330C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
+		A0DD2CF430C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
+		A0DD2CF530C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
+		A0DD2CF630C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
+		A0DD2CF730C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
+		A0DD2CF830C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */; };
 		A0DF48BA28250A7F001EED78 /* ApiAccessViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DF48B928250A7F001EED78 /* ApiAccessViewController.swift */; };
 		A0E0061D28B649F200ABC846 /* AuthViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E0061C28B649F200ABC846 /* AuthViewController.swift */; };
 		A0E048072B8E1E8000348ED4 /* IpSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E048062B8E1E8000348ED4 /* IpSupport.swift */; };
@@ -623,6 +631,7 @@
 		A0D902182A98B2EF0032BDD2 /* es-CU */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-CU"; path = "es-CU.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		A0D9021A2A98E56C0032BDD2 /* TorHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TorHelpers.swift; sourceTree = "<group>"; };
 		A0D92FBF295E28E10079BB4C /* ExitCountryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExitCountryViewController.swift; sourceTree = "<group>"; };
+		A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A0DF23AE30B3106500B26216 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A0DF23AF30B3106500B26216 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A0DF48B928250A7F001EED78 /* ApiAccessViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiAccessViewController.swift; sourceTree = "<group>"; };
@@ -1001,6 +1010,7 @@
 				A07A8E3A3094B4560031E738 /* geoip */,
 				A07A8E3B3094B4560031E738 /* geoip6 */,
 				A00F5134274545BC0037DD4A /* Localizable.strings */,
+				A0DD2CF030C71EB000E268B5 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -1456,6 +1466,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0DD2CF130C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A036701F292E70D60012C84A /* exit-node-countries.plist in Resources */,
 				A01AB60528A535C6008A79EE /* Assets.xcassets in Resources */,
 				A0FF331828B3ADD50079A267 /* Localizable.strings in Resources */,
@@ -1468,6 +1479,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0DD2CF730C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A0FF331528B3ADC50079A267 /* template.conf in Resources */,
 				A07A8E3E3094B4560031E738 /* geoip in Resources */,
 				A07A8E3F3094B4560031E738 /* geoip6 in Resources */,
@@ -1480,6 +1492,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0DD2CF630C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A03394E12A45C9B400012811 /* Assets.xcassets in Resources */,
 				A03394F02A45E5DF00012811 /* Localizable.strings in Resources */,
 			);
@@ -1495,6 +1508,7 @@
 				A0B167DD284F90560089EB7C /* ApiAccessCell.xib in Resources */,
 				A00F51332745456A0037DD4A /* Main.storyboard in Resources */,
 				A00F513A2745464E0037DD4A /* LaunchScreen.storyboard in Resources */,
+				A0DD2CF330C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A05B73BD24755CE700930C40 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1503,6 +1517,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0DD2CF230C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A05DB2E32FD97BDD009D2949 /* exit-node-countries.plist in Resources */,
 				A05DB2E42FD97BDD009D2949 /* Assets.xcassets in Resources */,
 				A05DB2E52FD97BDD009D2949 /* Localizable.strings in Resources */,
@@ -1515,6 +1530,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0DD2CF830C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A05DB37C2FD9819A009D2949 /* template.conf in Resources */,
 				A07A8E403094B4560031E738 /* geoip in Resources */,
 				A07A8E413094B4560031E738 /* geoip6 in Resources */,
@@ -1527,6 +1543,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0DD2CF530C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A0E5F7632806ECEB00B86AF6 /* noop.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1535,6 +1552,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A0DD2CF430C71EB000E268B5 /* PrivacyInfo.xcprivacy in Resources */,
 				A023D82B271986FB00A634B7 /* template.conf in Resources */,
 				A07A8E3C3094B4560031E738 /* geoip in Resources */,
 				A07A8E3D3094B4560031E738 /* geoip6 in Resources */,
