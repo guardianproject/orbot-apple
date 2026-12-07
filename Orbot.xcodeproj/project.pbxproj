@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C92D58D6B35FBE691BAD9A7E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3FE97F17A410CBD350634082 /* PrivacyInfo.xcprivacy */; };
+		519E14F1DFDD0AE3D118CCCA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CC90CB568860106E9D41BEDE /* PrivacyInfo.xcprivacy */; };
+		9635B99184EF605E2F5CFB98 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DC23B29D85620D84B059F04F /* PrivacyInfo.xcprivacy */; };
+		15623189B372F4009F6F35AC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 80C8E906AD44B4EF2121F199 /* PrivacyInfo.xcprivacy */; };
 		A006A7BB309A1C41001D3C5F /* CTor in Frameworks */ = {isa = PBXBuildFile; productRef = A006A7BA309A1C41001D3C5F /* CTor */; };
 		A006A7BD309A1C41001D3C5F /* CTorNoLzma in Frameworks */ = {isa = PBXBuildFile; productRef = A006A7BC309A1C41001D3C5F /* CTorNoLzma */; };
 		A006A7BF309A1C4B001D3C5F /* CTorNoLzma in Frameworks */ = {isa = PBXBuildFile; productRef = A006A7BE309A1C4B001D3C5F /* CTorNoLzma */; };
@@ -472,6 +476,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		3FE97F17A410CBD350634082 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CC90CB568860106E9D41BEDE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DC23B29D85620D84B059F04F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		80C8E906AD44B4EF2121F199 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A009F0812812EE9400A04480 /* TorCircuit+Helper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TorCircuit+Helper.swift"; sourceTree = "<group>"; };
 		A00D90DE273AC4CB009C8053 /* ConfigChangedMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigChangedMessage.swift; sourceTree = "<group>"; };
 		A00F5123274529B30037DD4A /* UIViewController+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Helpers.swift"; sourceTree = "<group>"; };
@@ -851,6 +859,7 @@
 		A03394C72A45BEC200012811 /* StatusWidget */ = {
 			isa = PBXGroup;
 			children = (
+				DC23B29D85620D84B059F04F /* PrivacyInfo.xcprivacy */,
 				A03394E02A45C71400012811 /* StatusWidget.entitlements */,
 				A03394C82A45BEC200012811 /* OrbotWidgetBundle.swift */,
 				A03394CA2A45BEC200012811 /* OrbotWidget.swift */,
@@ -901,6 +910,7 @@
 		A05B73B224755CE600930C40 /* Orbot */ = {
 			isa = PBXGroup;
 			children = (
+				3FE97F17A410CBD350634082 /* PrivacyInfo.xcprivacy */,
 				A05B73B324755CE600930C40 /* AppDelegate.swift */,
 				A0924903306FA53A0047CAE1 /* SceneDelegate.swift */,
 				A0D0F1022A14F54500293A1A /* RemoteControl.swift */,
@@ -937,6 +947,7 @@
 		A06BEC6F280090B300351868 /* ContentBlocker */ = {
 			isa = PBXGroup;
 			children = (
+				80C8E906AD44B4EF2121F199 /* PrivacyInfo.xcprivacy */,
 				A06BEC72280090B300351868 /* ContentBlockerRequestHandler.swift */,
 				A0E5F7622806ECEB00B86AF6 /* noop.json */,
 				A06BEC74280090B300351868 /* Info.plist */,
@@ -964,6 +975,7 @@
 		A0A735CE247561F200073C81 /* TorVPN */ = {
 			isa = PBXGroup;
 			children = (
+				CC90CB568860106E9D41BEDE /* PrivacyInfo.xcprivacy */,
 				A0E048042B8E1BEA00348ED4 /* Settings.swift */,
 				A0A735D1247561F200073C81 /* Info.plist */,
 				A0A735D2247561F200073C81 /* TorVPN.entitlements */,
@@ -1480,6 +1492,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9635B99184EF605E2F5CFB98 /* PrivacyInfo.xcprivacy in Resources */,
 				A03394E12A45C9B400012811 /* Assets.xcassets in Resources */,
 				A03394F02A45E5DF00012811 /* Localizable.strings in Resources */,
 			);
@@ -1489,6 +1502,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C92D58D6B35FBE691BAD9A7E /* PrivacyInfo.xcprivacy in Resources */,
 				A036701E292E70D60012C84A /* exit-node-countries.plist in Resources */,
 				A0A039B1274E9DF400D80FD1 /* InfoPlist.strings in Resources */,
 				A00F5136274545BC0037DD4A /* Localizable.strings in Resources */,
@@ -1527,6 +1541,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				15623189B372F4009F6F35AC /* PrivacyInfo.xcprivacy in Resources */,
 				A0E5F7632806ECEB00B86AF6 /* noop.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1535,6 +1550,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				519E14F1DFDD0AE3D118CCCA /* PrivacyInfo.xcprivacy in Resources */,
 				A023D82B271986FB00A634B7 /* template.conf in Resources */,
 				A07A8E3C3094B4560031E738 /* geoip in Resources */,
 				A07A8E3D3094B4560031E738 /* geoip6 in Resources */,
