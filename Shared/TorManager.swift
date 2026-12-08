@@ -394,7 +394,13 @@ class TorManager {
 		// If the user set country restrictions, Tor always needs the GeoIP files.
 		if !Settings.disableGeoIp || hasGeoArguments {
 			conf.geoipFile = Bundle.main.url(forResource: "geoip", withExtension: nil)
+
+			// Disable IPv6 geoip file for now on iOS. It grew too big over the last years
+			// and eats up too much RAM so the Network Extension will crash and doesn't
+			// give a lot of extra benefit, really.
+#if os(macOS)
 			conf.geoip6File = Bundle.main.url(forResource: "geoip6", withExtension: nil)
+#endif
 		}
 
 		var socksPort = "auto"
