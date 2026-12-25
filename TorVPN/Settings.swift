@@ -277,7 +277,7 @@ class Settings {
 				repeat {
 					port = Int.random(in: 1024...65535)
 				} while port == Config.webserverPort
-				// There might still be a colision with the randomly selected
+				// There might still be a collision with the randomly selected
 				// Tor and Tor Controller ports, but at least we will avoid this one.
 
 				defaults?.set(port, forKey: "bypass_port")
@@ -330,7 +330,7 @@ class Settings {
 	class var disableGeoIp: Bool {
 		get {
 #if os(iOS)
-			// On iOS, this defaults to true, to maximize the change of a successful start.
+			// On iOS, this defaults to true, to maximize the chance of a successful start.
 			guard defaults?.object(forKey: "disable_geo_ip") != nil else {
 				return true
 			}
@@ -429,7 +429,7 @@ class Settings {
 	class var alwaysClearCache: Bool {
 		get {
 #if os(iOS)
-			// On iOS, this defaults to true, to maximize the change of a successful start.
+			// On iOS, this defaults to true, to maximize the chance of a successful start.
 			guard defaults?.object(forKey: "always_clear_cache") != nil else {
 				return true
 			}
